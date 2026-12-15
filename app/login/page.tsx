@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
-import { BrainCircuit, UserCheck, Trash2, LogIn, X, Check, Lock, UserPlus } from "lucide-react";
+import { BrainCircuit, UserCheck, Trash2, LogIn, X, Check, Lock, UserPlus, AlertCircle } from "lucide-react";
 import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
 
 interface UserData {
@@ -23,6 +23,7 @@ export default function HalamanLogin() {
   const [savedAccounts, setSavedAccounts] = useState<string[]>([]);
   const [confirmAccount, setConfirmAccount] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     const currentUser = localStorage.getItem("mindcheck_user");
@@ -31,13 +32,13 @@ export default function HalamanLogin() {
       return;
     }
 
-    // RESET SEMUA STATE SAAT HALAMAN LOGIN DIBUKA (termasuk setelah logout)
     setMode("login");
     setUsername("");
     setPassword("");
     setConfirmPassword("");
     setRememberMe(false);
     setErrorMsg("");
+    setNotice("");
 
     const saved = localStorage.getItem("mindcheck_saved_accounts");
     if (saved) {
@@ -50,6 +51,22 @@ export default function HalamanLogin() {
     return data ? JSON.parse(data) : [];
   };
 
+  // Sanitasi input: hanya izinkan huruf, angka, titik, underscore, strip
+  const handleUsernameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let val = e.target.value;
+
+    if (val.includes("@")) {
+      setNotice("Cukup ketik nama saja, @gmail.com sudah otomatis.");
+      val = val.split("@")[0];
+      setTimeout(() => setNotice(""), 3000);
+    }
+
+    // Hapus spasi dan karakter tidak valid
+    val = val.replace(/[^a-zA-Z0-9._-]/g, "");
+
+    setUsername(val);
+  };
+
   const handleAuth = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
@@ -58,8 +75,9 @@ export default function HalamanLogin() {
     setIsLoading(true);
 
     setTimeout(() => {
-      const nama = username.split("@")[0].trim();
-      const finalEmail = username.includes("@") ? username.trim() : `${nama}@gmail.com`;
+      // Selalu bentuk email dari nama saja
+      const nama = username.trim();
+      const finalEmail = `${nama}@gmail.com`;
       const users = getRegisteredUsers();
 
       if (mode === "register") {
@@ -219,7 +237,7 @@ export default function HalamanLogin() {
 
         <form onSubmit={handleAuth} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Nama / Email</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Nama</label>
             <div className="relative flex items-center">
               <UserCheck size={16} className="absolute left-3 text-gray-400" />
               <input 
@@ -227,7 +245,7 @@ export default function HalamanLogin() {
                 required
                 autoComplete="off"
                 value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                onChange={handleUsernameChange}
                 placeholder="mahasiswa"
                 className="w-full pl-9 pr-28 py-2 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all bg-white/90"
               />
@@ -235,6 +253,11 @@ export default function HalamanLogin() {
                 @gmail.com
               </div>
             </div>
+            {notice && (
+              <p className="mt-1.5 text-xs text-amber-600 flex items-center gap-1">
+                <AlertCircle size={12} /> {notice}
+              </p>
+            )}
           </div>
 
           <div>
