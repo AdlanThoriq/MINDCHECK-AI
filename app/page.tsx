@@ -5,11 +5,27 @@ import Link from "next/link";
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-gray-800 relative overflow-hidden">
-      {/* Panggil komponen background di sini */}
+    <div className="min-h-screen text-gray-800 relative overflow-hidden bg-gradient-to-br from-[#F0FDF4] via-[#FAFAFA] to-[#ECFEFF]">
+      
+      {/* GAMBAR BACKGROUND: presisi di bawah, tidak zoom */}
+      <div
+        className="absolute inset-0 z-0"
+        style={{
+          backgroundImage: "url('/bg-hero.png')",
+          backgroundSize: "contain", // Tinggi gambar = tinggi layar, lebar menyesuaikan rasio (tidak zoom)
+          backgroundPosition: "top",
+          backgroundRepeat: "no-repeat",
+          //opacity: 0.25,
+        }}
+      />
+
+      {/* OVERLAY: menutup bagian atas gambar agar teks HTML tetap kontras */}
+      <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-white/95 via-white/70 to-white/40" />
+
+      {/* BLOB ANIMASI */}
       <AnimatedBackground />
 
-      {/* Bungkus semua konten dengan relative z-10 agar berada di atas background */}
+      {/* KONTEN UTAMA */}
       <div className="relative z-10">
         
         {/* Navbar */}
@@ -29,16 +45,16 @@ export default function LandingPage() {
 
         {/* Hero Section */}
         <main className="max-w-4xl mx-auto px-6 pt-16 pb-24 text-center space-y-8">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-100/80 backdrop-blur-sm text-emerald-800 text-sm font-medium border border-emerald-200/60">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-100/80 backdrop-blur-sm text-emerald-800 text-sm font-medium border border-emerald-200/60 shadow-sm">
             <ShieldCheck size={18} />
             <span>Privasi Terjamin & Bukan Diagnosis Medis</span>
           </div>
           
-          <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight">
+          <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight drop-shadow-sm">
             Kenali Tanda <span className="text-emerald-600">Burnout</span> Akademikmu Lebih Dini.
           </h1>
           
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg text-gray-700 max-w-2xl mx-auto leading-relaxed">
             MindCheck AI membantu mahasiswa mengenali indikasi burnout melalui kuesioner terstruktur, penalaran berbasis aturan (<em>Forward Chaining</em>), dan <em>Certainty Factor</em>. Hasil dilengkapi penjelasan dan rekomendasi tindak lanjut — tanpa menggantikan peran profesional.
           </p>
 
@@ -60,8 +76,6 @@ export default function LandingPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              
-              {/* Pilar 1 */}
               <div className="p-6 rounded-2xl bg-white/80 backdrop-blur-md border border-white/60 shadow-lg shadow-emerald-900/5 text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center">
                 <div className="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6">
                   <HeartPulse size={32} />
@@ -70,7 +84,6 @@ export default function LandingPage() {
                 <p className="text-gray-600 text-sm leading-relaxed">Menjawab 18 butir pernyataan untuk mengukur kelelahan, sinisme, dan efikasi.</p>
               </div>
               
-              {/* Pilar 2 */}
               <div className="p-6 rounded-2xl bg-white/80 backdrop-blur-md border border-white/60 shadow-lg shadow-emerald-900/5 text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center">
                 <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6">
                   <BrainCircuit size={32} />
@@ -79,7 +92,6 @@ export default function LandingPage() {
                 <p className="text-gray-600 text-sm leading-relaxed">Sistem memproses jawabanmu dengan Forward Chaining dan Certainty Factor.</p>
               </div>
 
-              {/* Pilar 3 */}
               <div className="p-6 rounded-2xl bg-white/80 backdrop-blur-md border border-white/60 shadow-lg shadow-emerald-900/5 text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center">
                 <div className="w-16 h-16 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mb-6">
                   <Activity size={32} />
@@ -88,7 +100,6 @@ export default function LandingPage() {
                 <p className="text-gray-600 text-sm leading-relaxed">Hasil skrining dilengkapi penjelasan aturan dan rekomendasi tindak lanjut.</p>
               </div>
 
-              {/* Pilar 4 */}
               <div className="p-6 rounded-2xl bg-white/80 backdrop-blur-md border border-white/60 shadow-lg shadow-emerald-900/5 text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center">
                 <div className="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mb-6">
                   <MessageSquare size={32} />
@@ -96,7 +107,6 @@ export default function LandingPage() {
                 <h3 className="text-xl font-bold mb-2">4. MindAssist AI</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">Tanya jawab interaktif seputar gejala burnout dan tips penanganannya.</p>
               </div>
-
             </div>
           </div>
         </section>
