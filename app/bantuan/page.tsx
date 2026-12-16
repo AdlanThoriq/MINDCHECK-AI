@@ -59,8 +59,8 @@ export default function HalamanBantuan() {
             </Button>
           </a>
 
-          {/* Tombol Opsi Tanya MindAssist - Putih dengan outline hijau lembut */}
-          <Link href="/chatbot" className="block w-full">
+          {/* Tombol Opsi Tanya MindAssist - mengirim parameter from=bantuan */}
+          <Link href="/chatbot?from=bantuan" className="block w-full">
             <Button className="w-full py-4 text-lg bg-white hover:bg-emerald-50 text-emerald-700 border-2 border-emerald-200 hover:border-emerald-400 shadow-sm hover:shadow-md transition-all duration-200 font-semibold">
               <Sparkles className="mr-2" size={18} />
               Tanya MindAssist AI

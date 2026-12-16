@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { BrainCircuit, UserCheck, Trash2, LogIn, X, Check, Lock, UserPlus, AlertCircle } from "lucide-react";
 import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
+import Link from "next/link";
 
 interface UserData {
   nama: string;
@@ -51,7 +52,6 @@ export default function HalamanLogin() {
     return data ? JSON.parse(data) : [];
   };
 
-  // Sanitasi input: hanya izinkan huruf, angka, titik, underscore, strip
   const handleUsernameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let val = e.target.value;
 
@@ -61,9 +61,7 @@ export default function HalamanLogin() {
       setTimeout(() => setNotice(""), 3000);
     }
 
-    // Hapus spasi dan karakter tidak valid
     val = val.replace(/[^a-zA-Z0-9._-]/g, "");
-
     setUsername(val);
   };
 
@@ -75,7 +73,6 @@ export default function HalamanLogin() {
     setIsLoading(true);
 
     setTimeout(() => {
-      // Selalu bentuk email dari nama saja
       const nama = username.trim();
       const finalEmail = `${nama}@gmail.com`;
       const users = getRegisteredUsers();
@@ -191,9 +188,14 @@ export default function HalamanLogin() {
       <div className="relative z-10 max-w-md w-full bg-white/80 backdrop-blur-md rounded-2xl p-8 border border-white/60 shadow-lg shadow-emerald-900/5">
         
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 mb-4 shadow-sm">
+          {/* LOGO BISA DIKLIK UNTUK KEMBALI KE HALAMAN UTAMA */}
+          <Link
+            href="/"
+            title="Kembali ke Halaman Utama"
+            className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 mb-4 shadow-sm hover:bg-emerald-200 hover:scale-105 active:scale-95 transition-all duration-200"
+          >
             <BrainCircuit size={32} />
-          </div>
+          </Link>
           <h1 className="text-2xl font-bold text-gray-900">
             {mode === "login" ? "Masuk ke MindCheck AI" : "Daftar Akun MindCheck AI"}
           </h1>

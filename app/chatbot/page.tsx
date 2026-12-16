@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, FormEvent, useRef, useEffect } from "react";
+import { useState, FormEvent, useRef, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport } from 'ai';
 import { Bot, ArrowLeft, Sparkles, Send, Lightbulb, ShieldCheck, Clock } from "lucide-react";
@@ -68,10 +69,28 @@ const SARAN_PERTANYAAN = [
   "Tips manajemen waktu belajar?",
 ];
 
-export default function HalamanChatbot() {
+// Teks otomatis saat datang dari halaman bantuan (Red Flag)
+//const PESAN_DARI_BANTUAN = `Halo MindAssist, saya baru saja melakukan skrining dan sistem mendeteksi adanya tanda bahaya. Saya merasa sangat terpuruk dan butuh bantuan. Tolong bantu saya memahami apa yang sedang saya hadapi dan apa yang harus saya lakukan sekarang, termasuk langkah penanganan awal yang aman.`;
+const PESAN_DARI_BANTUAN = `Halo MindAssist, saya baru saja menyelesaikan skrining burnout di MindCheck AI dan sistem menghentikan proses karena mendeteksi TANDA BAHAYA (red flag).
+
+Secara spesifik, pada pertanyaan keselamatan saya menjawab "YA" untuk kondisi berikut:
+1. Saya pernah memiliki pikiran untuk menyakiti diri sendiri atau merasa lebih baik tidak ada.
+2. Saya merasa sangat putus asa sehingga sulit menjalankan aktivitas dasar (makan, tidur) selama 2 minggu terakhir.
+
+Saat ini saya merasa sangat terpuruk, kewalahan, dan tidak tahu harus berbuat apa. Tolong bantu saya:
+1. Menjelaskan apa yang sedang saya hadapi dan mengapa ini tergolong tanda bahaya.
+2. Memberikan langkah penanganan awal yang aman dan bisa segera saya lakukan sekarang.
+3. Mengarahkan saya ke bantuan profesional yang tepat (konselor kampus, psikolog, atau layanan darurat).
+4. Menyarankan hal-hal yang sebaiknya saya hindari agar kondisi tidak memburuk.
+
+Tolong jawab dengan empatik, jelas, dan berurutan.`;
+
+function ChatbotContent() {
   const [input, setInput] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const searchParams = useSearchParams();
+  const fromBantuan = searchParams.get("from") === "bantuan";
 
   const { messages, sendMessage, status } = useChat({
     transport: new DefaultChatTransport({ api: '/api/chat' }),
@@ -79,6 +98,13 @@ export default function HalamanChatbot() {
 
   const isLoading = status === 'submitted' || status === 'streaming';
   const isEmpty = messages.length === 0;
+
+  // Jika datang dari halaman bantuan, isi input otomatis dengan teks siap kirim
+  useEffect(() => {
+    if (fromBantuan) {
+      setInput(PESAN_DARI_BANTUAN);
+    }
+  }, [fromBantuan]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -271,5 +297,14 @@ export default function HalamanChatbot() {
         </>
       )}
     </div>
+  );
+}
+
+// Bungkus dengan Suspense karena menggunakan useSearchParams
+export default function HalamanChatbot() {
+  return (
+    <Suspense fallback={<div className="p-12 text-center">Memuat...</div>}>
+      <ChatbotContent />
+    </Suspense>
   );
 }
