@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
-import { BrainCircuit, UserCheck, Trash2, LogIn, X, Check, Lock, UserPlus, AlertCircle } from "lucide-react";
+import { UserCheck, Trash2, LogIn, X, Check, Lock, UserPlus, AlertCircle } from "lucide-react";
 import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
 import Link from "next/link";
 
@@ -188,13 +188,17 @@ export default function HalamanLogin() {
       <div className="relative z-10 max-w-md w-full bg-white/80 backdrop-blur-md rounded-2xl p-8 border border-white/60 shadow-lg shadow-emerald-900/5">
         
         <div className="text-center mb-6">
-          {/* LOGO BISA DIKLIK UNTUK KEMBALI KE HALAMAN UTAMA */}
+          {/* LOGO BARU: logo-mindcheck2.png, bisa diklik ke halaman utama */}
           <Link
             href="/"
             title="Kembali ke Halaman Utama"
-            className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 mb-4 shadow-sm hover:bg-emerald-200 hover:scale-105 active:scale-95 transition-all duration-200"
+            className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-100 mb-4 shadow-sm hover:bg-emerald-200 hover:scale-105 active:scale-95 transition-all duration-200 overflow-hidden"
           >
-            <BrainCircuit size={32} />
+            <img
+              src="/logo-mindcheck2.png"
+              alt="Logo MindCheck AI"
+              className="w-20 h-20 object-contain scale-110"
+            />
           </Link>
           <h1 className="text-2xl font-bold text-gray-900">
             {mode === "login" ? "Masuk ke MindCheck AI" : "Daftar Akun MindCheck AI"}

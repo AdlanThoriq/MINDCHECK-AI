@@ -7,19 +7,18 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen text-gray-800 relative overflow-hidden bg-gradient-to-br from-[#F0FDF4] via-[#FAFAFA] to-[#ECFEFF]">
       
-      {/* GAMBAR BACKGROUND: presisi di bawah, tidak zoom */}
+      {/* GAMBAR BACKGROUND */}
       <div
         className="absolute inset-0 z-0"
         style={{
           backgroundImage: "url('/bg-hero.png')",
-          backgroundSize: "contain", // Tinggi gambar = tinggi layar, lebar menyesuaikan rasio (tidak zoom)
+          backgroundSize: "contain",
           backgroundPosition: "top",
           backgroundRepeat: "no-repeat",
-          //opacity: 0.25,
         }}
       />
 
-      {/* OVERLAY: menutup bagian atas gambar agar teks HTML tetap kontras */}
+      {/* OVERLAY */}
       <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-white/95 via-white/70 to-white/40" />
 
       {/* BLOB ANIMASI */}
@@ -30,10 +29,17 @@ export default function LandingPage() {
         
         {/* Navbar */}
         <nav className="flex items-center justify-between p-6 max-w-6xl mx-auto">
-          <div className="flex items-center gap-2 text-emerald-600 font-bold text-2xl">
-            <BrainCircuit size={32} />
+          <Link
+            href="/"
+            className="flex items-center gap-2 text-emerald-600 font-bold text-2xl hover:opacity-90 transition-opacity"
+          >
+            <img
+              src="/logo-mindcheck.png"
+              alt="Logo MindCheck AI"
+              className="w-9 h-9 object-contain"
+            />
             <span>MindCheck AI</span>
-          </div>
+          </Link>
           <div>
             <Link href="/login">
               <Button className="bg-white hover:bg-emerald-50 text-emerald-700 border-2 border-emerald-300 hover:border-emerald-500 shadow-sm hover:shadow-md hover:shadow-emerald-100 hover:-translate-y-0.5 transition-all duration-200 font-semibold">
